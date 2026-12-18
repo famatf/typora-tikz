@@ -1,0 +1,46 @@
+Typora-TikZ | Manual extension | 2026-12-18
+
+Distribution scope / 分发范围
+This ZIP is source only. Copyright (C) 2026 Typora-TikZ contributors.
+SPDX-License-Identifier: GPL-3.0-or-later. See LICENSE. No warranty.
+All shipped JavaScript is supplied in editable form. No transpilation,
+binary build or package manager is needed. Copy as described in README.
+Keep the license and notices with copies. Mark changes and dates when
+distributing modified code. The registration snippet is user configuration.
+本包仅含扩展源码、资源文件名清单、说明及示例。第三方运行依赖由用户另行取得。
+请保留许可和声明，勿将本地装好的目录或旧版整合包当作此 ZIP 转发。
+
+External dependencies (not bundled)
+* Typora is proprietary. Obtain it and any required license separately.
+* obgnail/typora_plugin 1.19.20, copyright (c) 2023 obgnail, MIT.
+  https://github.com/obgnail/typora_plugin/tree/01f7be747f35c140b9905c6b58e96f7dc9cd1068
+  No framework, themes, configuration files or framework libraries included.
+* @rod2ik/tikzjax 1.6.0, Jim Fowler, Glenn Rice, Rodrigo Schwencke,
+  GPL-3.0-or-later per npm package metadata. Source for the worker:
+  https://github.com/rod2ik/tikzjax/tree/8228128a03112efd735309bdaa292cca5a3500df
+  See src/run-tex.js, src/library.js, webpack.config.cjs and yarn.lock.
+  Inputs: https://registry.npmjs.org/@rod2ik/tikzjax/-/tikzjax-1.6.0.tgz
+  sha512-JQoRqIK3gB8mPAovZ2nZuifVGti51BPgYwo8sUgtjWz/1htI/sVkMOFzoy3qy6VQFcAn1lZZjsYhTVw3lUwdgQ==
+  Local adaptation by Typora-TikZ contributors, 2026-12-18:
+  assets.js verifies the archive. limit-runtime.js contains the exact
+  changes and short matching fragments of the upstream Worker. In memory,
+  the patch restricts virtual I/O, bounds file count, TeX writes and SVG
+  output, handles missing optional PGFPlots probes and rejects TeX errors.
+  worker-prefix.js restricts resource loading. No patched bundle is shipped.
+
+Redistribution review / 依赖再分发限制
+The external npm tarball and a generated Worker are outside this distribution.
+Do not infer permission to repackage them from the extension's license.
+The external Worker includes @rod2ik/dvi2html 0.0.7-beta7 (npm GPL-3.0,
+accompanying MIT notice for Mitch Anderson) and JS libraries with separate
+notices. No resolution of differing notices is assumed. Matching build
+inputs for the WebAssembly engine and core dump have not been fully verified.
+The 245 TeX resources include material under LPPL, GPL and other licenses.
+A subset may require additional steps under LPPL. An index of names is
+not a complete TeX distribution. The 152 external WOFF2 files include
+BaKoMa fonts, copyright (C) 1994, 1995 Basil K. Malyshev. For distribution
+of modified fonts retain attribution, permission and the original location:
+http://www.ctan.org/tex-archive/fonts/cm/ps-type1/bakoma
+No font files, TeX files, DVI library, WASM or dump are in this ZIP.
+https://www.latex-project.org/lppl/lppl-1-3c/
+https://www.gnu.org/licenses/gpl-3.0.html
